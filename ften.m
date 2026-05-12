@@ -1,0 +1,23 @@
+function m = ften(x)
+% FTEN  Total data fidelity: sum over all 10 current patterns.
+%
+%   m = ften(x)
+%
+%   Input:
+%     x  - conductivity vector (NT x 1)
+%
+%   Output:
+%     m  - sum_{k=1}^{10} ||U_k(x) - big_u_k||^2
+
+global Current1 Current2 Current3 Current4 Current5 ...
+       Current6 Current7 Current8 Current9 Current10 ...
+       big_u1 big_u2 big_u3 big_u4 big_u5 ...
+       big_u6 big_u7 big_u8 big_u9 big_u10
+
+m = fone(x, Current1,  big_u1)  + fone(x, Current2,  big_u2)  + ...
+    fone(x, Current3,  big_u3)  + fone(x, Current4,  big_u4)  + ...
+    fone(x, Current5,  big_u5)  + fone(x, Current6,  big_u6)  + ...
+    fone(x, Current7,  big_u7)  + fone(x, Current8,  big_u8)  + ...
+    fone(x, Current9,  big_u9)  + fone(x, Current10, big_u10);
+
+end
